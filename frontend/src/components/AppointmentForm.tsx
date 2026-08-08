@@ -217,7 +217,8 @@ const AppointmentForm: React.FC = () => {
                 <strong>Telefon:</strong> +48 89 751 00 00
               </div>
               <div className="detail">
-                <strong>E-mail:</strong> rejestracja@medicor.pl
+                <strong>E-mail:</strong>{' '}
+                <a href="mailto:medicor2800845@wp.pl">medicor2800845@wp.pl</a>
               </div>
             </div>
           </div>

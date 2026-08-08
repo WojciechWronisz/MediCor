@@ -46,7 +46,8 @@ export default function MobileContact() {
           <p>
             {t.contact.phone}: <a href="tel:+48897522703">89 752 27 03</a>
             <br />
-            {t.contact.email}: {t.contact.emailSoon}
+            {t.contact.email}:{' '}
+            <a href={`mailto:${t.contact.emailSoon}`}>{t.contact.emailSoon}</a>
           </p>
         </div>
       </div>

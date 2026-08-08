@@ -15,7 +15,7 @@ export default function MobileFooter() {
       <p className="m-footer-contact">
         <a href="tel:+48897522703">89 752 27 03</a>
         {' · '}
-        {t.footer.emailSoon}
+        <a href={`mailto:${t.footer.emailSoon}`}>{t.footer.emailSoon}</a>
       </p>
     </footer>
   );

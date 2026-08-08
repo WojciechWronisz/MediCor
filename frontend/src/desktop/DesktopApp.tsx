@@ -43,7 +43,8 @@ export default function DesktopApp() {
             <p className="footer-contact">
               Tel. <a href="tel:+48897522703">89 752 27 03</a>
               {' · '}
-              E-mail: {t.footer.emailSoon}
+              E-mail:{' '}
+              <a href={`mailto:${t.footer.emailSoon}`}>{t.footer.emailSoon}</a>
             </p>
           </div>
         </div>

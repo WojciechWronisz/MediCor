@@ -336,7 +336,7 @@ export const translations: Record<Lang, Dict> = {
       contactTitle: 'Dane kontaktowe',
       phone: 'Telefon',
       email: 'E-mail',
-      emailSoon: 'wkrótce',
+      emailSoon: 'medicor2800845@wp.pl',
       mon: 'Poniedziałek',
       tueThu: 'Wtorek – Czwartek',
       friSun: 'Piątek – Niedziela',
@@ -344,7 +344,7 @@ export const translations: Record<Lang, Dict> = {
     },
     footer: {
       rights: 'MediCor — Poradnia Kardiologiczna. Wszelkie prawa zastrzeżone.',
-      emailSoon: 'wkrótce',
+      emailSoon: 'medicor2800845@wp.pl',
     },
     cta: {
       label: 'Umów wizytę telefonicznie',
@@ -572,7 +572,7 @@ export const translations: Record<Lang, Dict> = {
       contactTitle: 'Contact details',
       phone: 'Phone',
       email: 'Email',
-      emailSoon: 'coming soon',
+      emailSoon: 'medicor2800845@wp.pl',
       mon: 'Monday',
       tueThu: 'Tuesday – Thursday',
       friSun: 'Friday – Sunday',
@@ -580,7 +580,7 @@ export const translations: Record<Lang, Dict> = {
     },
     footer: {
       rights: 'MediCor — Cardiology Clinic. All rights reserved.',
-      emailSoon: 'coming soon',
+      emailSoon: 'medicor2800845@wp.pl',
     },
     cta: {
       label: 'Book an appointment by phone',
@@ -828,7 +828,7 @@ export const translations: Record<Lang, Dict> = {
       contactTitle: 'Контактные данные',
       phone: 'Телефон',
       email: 'Электронная почта',
-      emailSoon: 'скоро',
+      emailSoon: 'medicor2800845@wp.pl',
       mon: 'Понедельник',
       tueThu: 'Вторник – Четверг',
       friSun: 'Пятница – Воскресенье',
@@ -836,7 +836,7 @@ export const translations: Record<Lang, Dict> = {
     },
     footer: {
       rights: 'MediCor — Кардиологическая клиника. Все права защищены.',
-      emailSoon: 'скоро',
+      emailSoon: 'medicor2800845@wp.pl',
     },
     cta: {
       label: 'Запись на приём по телефону',

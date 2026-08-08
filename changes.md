@@ -383,3 +383,4 @@ Wersja rosyjska bywała „niedotłumaczona” (skrócone końcówki, uproszczon
 ---
 
 *Ostatnia aktualizacja: 3 sierpnia 2026 — poprawka tłumaczeń RU.*
+
