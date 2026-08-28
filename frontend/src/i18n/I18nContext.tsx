@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { translations, type Lang } from './translations';
+import { getCachedContent, initContentCache, warmAllContentCache } from '../lib/contentCache';
 
 type I18nContextValue = {
   lang: Lang;
@@ -20,18 +21,28 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const setLang = (next: Lang) => {
     setLangState(next);
     localStorage.setItem(STORAGE_KEY, next);
+    warmAllContentCache(translations);
   };
 
   useEffect(() => {
+    initContentCache(translations);
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = translations[lang].metaTitle;
+    const content = getCachedContent(lang) ?? translations[lang];
+    document.title = content.metaTitle;
     const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute('content', translations[lang].metaDescription);
+    if (meta) meta.setAttribute('content', content.metaDescription);
   }, [lang]);
 
   const value = useMemo(
-    () => ({ lang, setLang, t: translations[lang] }),
-    [lang]
+    () => ({
+      lang,
+      setLang,
+      t: getCachedContent(lang) ?? translations[lang],
+    }),
+    [lang],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
