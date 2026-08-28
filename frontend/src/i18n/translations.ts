@@ -14,7 +14,7 @@ export type ServiceCopy = {
   details: ServiceDetailSection[];
 };
 
-type ContentDict = {
+type Dict = {
   metaTitle: string;
   metaDescription: string;
   nav: {
@@ -102,9 +102,7 @@ type ContentDict = {
   };
 };
 
-export type { ContentDict };
-
-export const translations: Record<Lang, ContentDict> = {
+export const translations: Record<Lang, Dict> = {
   pl: {
     metaTitle: 'MediCor — Poradnia Kardiologiczna | Kętrzyn',
     metaDescription:
