@@ -4,10 +4,24 @@ Strona medyczna z rezerwacją wizyt (Prywatna / NFZ), sekcją „Twój Kardiolog
 
 ## Stack
 
-- **Frontend:** React + TypeScript + Vite (nginx w produkcji)
+- **Frontend:** React + TypeScript + Vite (nginx w Dockerze / Cloudflare Pages w produkcji)
 - **Backend:** Node.js + Express
 - **Baza:** PostgreSQL (`backend/schema.sql`)
-- **Uruchomienie:** Docker Compose
+- **Uruchomienie lokalne:** Docker Compose
+- **Hosting frontendu:** Cloudflare Pages — szczegóły w `frontend/CLOUDFLARE.md`
+
+### Cloudflare Pages (produkcja)
+
+W ustawieniach projektu Pages:
+
+| Setting | Wartość |
+|---------|---------|
+| Root directory | `frontend` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node.js version | `22` |
+
+**Ważne:** output musi być `dist` (wynik Vite), nie katalog źródłowy. Inaczej serwowany jest `index.html` z `/src/main.tsx` → błąd MIME przy `type="module"`.
 
 ## Szybki start (Docker)
 
