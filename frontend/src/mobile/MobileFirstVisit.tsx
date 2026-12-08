@@ -11,22 +11,16 @@ export default function MobileFirstVisit() {
           {t.firstVisit.title} <span>{t.firstVisit.titleAccent}</span>
         </h2>
         <p>{t.firstVisit.subtitle}</p>
-        <div className="m-badge">{t.firstVisit.badge}</div>
       </div>
 
-      <ol className="m-steps">
-        {t.firstVisit.steps.map((step, index) => (
-          <li key={step.title} className="m-step">
-            <span className="m-step-num">{String(index + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{step.title.replace(/^\d+\.\s*/, '')}</h3>
-              <p>
-                {step.href ? <a href={step.href}>{step.text}</a> : step.text}
-              </p>
-            </div>
-          </li>
+      <ul className="m-prep-list">
+        {t.firstVisit.items.map((item) => (
+          <li key={item}>{item}</li>
         ))}
-      </ol>
+      </ul>
+      <p className="m-prep-booking">
+        <a href={t.firstVisit.bookingHref}>{t.firstVisit.bookingLabel}</a>
+      </p>
     </section>
   );
 }

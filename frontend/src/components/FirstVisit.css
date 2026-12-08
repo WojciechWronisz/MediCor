@@ -42,58 +42,31 @@
   border: 1px solid var(--accent-border);
 }
 
-.first-visit-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+.first-visit-list {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0.4rem 0.25rem 0.4rem 1.35rem;
+  list-style: disc;
 }
 
-.first-visit-card {
-  padding: 1.75rem 1.5rem;
-  border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
-}
-
-.first-visit-card:hover {
-  border-color: var(--accent-border);
-  transform: translateY(-2px);
-  background: var(--surface-hover);
-}
-
-.first-visit-num {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 1rem;
-  opacity: 0.85;
-}
-
-.first-visit-card h3 {
-  font-size: 1.2rem;
+.first-visit-list li {
   color: var(--text-primary);
-  margin-bottom: 0.65rem;
-  font-weight: 600;
+  line-height: 1.55;
+  font-size: 1.05rem;
+  margin: 0.85rem 0;
+  padding-left: 0.35rem;
 }
 
-.first-visit-card p {
-  color: var(--text-secondary);
-  line-height: 1.6;
-  font-size: 0.95rem;
+.first-visit-list li::marker {
+  color: var(--accent);
 }
 
-.first-visit-card p a {
+.first-visit-booking {
+  text-align: center;
+  margin-top: 1.75rem;
+}
+
+.first-visit-booking a {
   color: var(--accent);
   font-weight: 600;
-}
-
-@media (max-width: 900px) {
-  .first-visit-grid {
-    grid-template-columns: 1fr;
-    max-width: 420px;
-    margin: 0 auto;
-  }
 }

@@ -13,24 +13,18 @@ export default function FirstVisit() {
             {t.firstVisit.title} <span>{t.firstVisit.titleAccent}</span>
           </h2>
           <p>{t.firstVisit.subtitle}</p>
-          <div className="coming-soon-badge">{t.firstVisit.badge}</div>
         </Reveal>
 
-        <div className="first-visit-grid">
-          {t.firstVisit.steps.map((step, index) => (
-            <Reveal
-              key={step.title}
-              className="first-visit-card"
-              delayClass={`delay-${Math.min(index + 1, 4)}`}
-            >
-              <span className="first-visit-num">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{step.title.replace(/^\d+\.\s*/, '')}</h3>
-              <p>
-                {step.href ? <a href={step.href}>{step.text}</a> : step.text}
-              </p>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal>
+          <ul className="first-visit-list">
+            {t.firstVisit.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="first-visit-booking">
+            <a href={t.firstVisit.bookingHref}>{t.firstVisit.bookingLabel}</a>
+          </p>
+        </Reveal>
       </div>
     </section>
   );

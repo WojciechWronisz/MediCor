@@ -64,8 +64,9 @@ type Dict = {
     title: string;
     titleAccent: string;
     subtitle: string;
-    badge: string;
-    steps: { title: string; text: string; href?: string }[];
+    items: string[];
+    bookingLabel: string;
+    bookingHref: string;
   };
   faq: {
     title: string;
@@ -153,7 +154,7 @@ export const translations: Record<Lang, Dict> = {
             {
               heading: 'Czym jest to badanie/wizyta?',
               paragraphs: [
-                'To po prostu spokojna rozmowa ze specjalistą od serca (kardiologiem) połączona ze wstępnym badaniem. Nie musisz się do niej specjalnie przygotowywać ani niczego obawiać – lekarz jest po to, aby wysłuchać Twoich dolegliwości i pomóc Ci zrozumieć, co dzieje się z Twoim organizmem.',
+                'To po prostu spokojna rozmowa ze specjalistą od serca (kardiologiem) połączona ze wstępnym badaniem. Lekarz jest po to, aby wysłuchać Twoich dolegliwości i pomóc Ci zrozumieć, co dzieje się z Twoim organizmem.',
               ],
             },
             {
@@ -167,7 +168,13 @@ export const translations: Record<Lang, Dict> = {
             },
             {
               heading: 'Co ze sobą zabrać?',
-              paragraphs: ['Spis przyjmowanych leków oraz dotychczasową dokumentację medyczną.'],
+              list: [
+                'Karty informacyjne z leczenia szpitalnego.',
+                'Stare zapisy EKG i inne badania kardiologiczne.',
+                'Listę przyjmowanych aktualnie leków z dawkowaniem.',
+                'Wyniki lipidogramu, glukozy i kreatyniny (nie ma potrzeby wykonywania tuż przed wizytą).',
+                'Mężczyzn prosimy o ogolenie klatki piersiowej.',
+              ],
             },
           ],
         },
@@ -195,7 +202,9 @@ export const translations: Record<Lang, Dict> = {
             },
             {
               heading: 'Warto wiedzieć',
-              paragraphs: ['Badanie nie wymaga specjalnego przygotowania.'],
+              paragraphs: [
+                'Mężczyzn prosimy o ogolenie klatki piersiowej, tak jak przed pierwszą wizytą.',
+              ],
             },
           ],
         },
@@ -296,25 +305,18 @@ export const translations: Record<Lang, Dict> = {
       ],
     },
     firstVisit: {
-      title: 'Jak wygląda',
-      titleAccent: 'pierwsza wizyta',
-      subtitle: 'Przygotowujemy przejrzysty przewodnik dla pacjentów. Już wkrótce będzie dostępny.',
-      badge: 'Wkrótce dostępne',
-      steps: [
-        {
-          title: '1. Kontakt i umówienie',
-          text: 'Jak umówić wizytę prywatną i wizytę na NFZ.',
-          href: '#/info/rejestracja',
-        },
-        {
-          title: '2. Spotkanie z kardiologiem',
-          text: 'Spokojna rozmowa, wywiad i wstępne badanie — bez pośpiechu, z jasnymi wyjaśnieniami.',
-        },
-        {
-          title: '3. Plan dalszych kroków',
-          text: 'Otrzymasz rekomendacje: obserwacja, badania dodatkowe lub dalsze leczenie.',
-        },
+      title: 'Przygotowanie do',
+      titleAccent: 'pierwszej wizyty',
+      subtitle: 'Na pierwszą wizytę prosimy przynieść:',
+      items: [
+        'Karty informacyjne z leczenia szpitalnego.',
+        'Stare zapisy EKG i inne badania kardiologiczne.',
+        'Listę przyjmowanych aktualnie leków z dawkowaniem.',
+        'Wyniki lipidogramu, glukozy i kreatyniny (nie ma potrzeby wykonywania tuż przed wizytą).',
+        'Mężczyzn prosimy o ogolenie klatki piersiowej.',
       ],
+      bookingLabel: 'Jak umówić wizytę prywatną i wizytę na NFZ.',
+      bookingHref: '#/info/rejestracja',
     },
     faq: {
       title: 'Najczęściej zadawane',
@@ -407,7 +409,7 @@ export const translations: Record<Lang, Dict> = {
             {
               heading: 'What is this visit?',
               paragraphs: [
-                'A conversation with a heart specialist combined with a basic examination. You do not need special preparation — the doctor is here to listen and help you understand your symptoms.',
+                'A conversation with a heart specialist combined with a basic examination. The doctor is here to listen and help you understand your symptoms.',
               ],
             },
             {
@@ -421,7 +423,13 @@ export const translations: Record<Lang, Dict> = {
             },
             {
               heading: 'What to bring?',
-              paragraphs: ['A list of medicines and your medical documentation.'],
+              list: [
+                'Hospital discharge summaries.',
+                'Previous ECG recordings and other cardiology tests.',
+                'A list of medicines you currently take, with doses.',
+                'Lipid panel, glucose and creatinine results (they do not need to be done right before the visit).',
+                'Men are asked to shave the chest.',
+              ],
             },
           ],
         },
@@ -448,7 +456,7 @@ export const translations: Record<Lang, Dict> = {
             },
             {
               heading: 'Good to know',
-              paragraphs: ['No special preparation is required.'],
+              paragraphs: ['Men are asked to shave the chest, as before the first visit.'],
             },
           ],
         },
@@ -546,25 +554,18 @@ export const translations: Record<Lang, Dict> = {
       ],
     },
     firstVisit: {
-      title: 'What the',
-      titleAccent: 'first visit looks like',
-      subtitle: 'We are preparing a clear patient guide. It will be available soon.',
-      badge: 'Coming soon',
-      steps: [
-        {
-          title: '1. Contact & booking',
-          text: 'How to book a private visit and an NFZ visit.',
-          href: '#/info/rejestracja',
-        },
-        {
-          title: '2. Meeting the cardiologist',
-          text: 'A calm conversation, interview and basic exam — without rush, with clear explanations.',
-        },
-        {
-          title: '3. Next steps',
-          text: 'You will receive recommendations: observation, further tests or treatment.',
-        },
+      title: 'Preparing for',
+      titleAccent: 'your first visit',
+      subtitle: 'Please bring the following to your first visit:',
+      items: [
+        'Hospital discharge summaries.',
+        'Previous ECG recordings and other cardiology tests.',
+        'A list of medicines you currently take, with doses.',
+        'Lipid panel, glucose and creatinine results (they do not need to be done right before the visit).',
+        'Men are asked to shave the chest.',
       ],
+      bookingLabel: 'How to book a private visit and an NFZ visit.',
+      bookingHref: '#/info/rejestracja',
     },
     faq: {
       title: 'Frequently asked',
@@ -652,7 +653,7 @@ export const translations: Record<Lang, Dict> = {
             {
               heading: 'Что представляет собой этот приём?',
               paragraphs: [
-                'Это спокойная беседа со специалистом по заболеваниям сердца (кардиологом) в сочетании с первичным осмотром. Специальная подготовка не требуется, и бояться нечего: врач выслушает ваши жалобы и поможет понять, что происходит с организмом.',
+                'Это спокойная беседа со специалистом по заболеваниям сердца (кардиологом) в сочетании с первичным осмотром. Врач выслушает ваши жалобы и поможет понять, что происходит с организмом.',
               ],
             },
             {
@@ -666,8 +667,12 @@ export const translations: Record<Lang, Dict> = {
             },
             {
               heading: 'Что взять с собой?',
-              paragraphs: [
-                'Список принимаемых лекарственных препаратов и имеющуюся медицинскую документацию.',
+              list: [
+                'Выписные эпикризы из стационара.',
+                'Прежние записи ЭКГ и другие кардиологические обследования.',
+                'Список лекарств, которые вы принимаете сейчас, с дозировками.',
+                'Результаты липидограммы, глюкозы и креатинина (их не нужно сдавать непосредственно перед визитом).',
+                'Мужчин просим побрить грудную клетку.',
               ],
             },
           ],
@@ -696,7 +701,9 @@ export const translations: Record<Lang, Dict> = {
             },
             {
               heading: 'Важно знать',
-              paragraphs: ['Специальной предварительной подготовки исследование не требует.'],
+              paragraphs: [
+                'Мужчин просим побрить грудную клетку, как перед первым визитом.',
+              ],
             },
           ],
         },
@@ -799,26 +806,18 @@ export const translations: Record<Lang, Dict> = {
       ],
     },
     firstVisit: {
-      title: 'Как проходит',
-      titleAccent: 'первый визит',
-      subtitle:
-        'Мы готовим понятный путеводитель для пациентов. В ближайшее время он станет доступен.',
-      badge: 'Скоро будет доступно',
-      steps: [
-        {
-          title: '1. Связь и запись на приём',
-          text: 'Как записаться на частный приём и на приём по NFZ.',
-          href: '#/info/rejestracja',
-        },
-        {
-          title: '2. Встреча с кардиологом',
-          text: 'Спокойная беседа, сбор анамнеза и первичный осмотр — без спешки, с ясными разъяснениями.',
-        },
-        {
-          title: '3. План дальнейших шагов',
-          text: 'Вы получите рекомендации: наблюдение, дополнительные обследования или дальнейшее лечение.',
-        },
+      title: 'Подготовка к',
+      titleAccent: 'первому визиту',
+      subtitle: 'На первый визит просим принести:',
+      items: [
+        'Выписные эпикризы из стационара.',
+        'Прежние записи ЭКГ и другие кардиологические обследования.',
+        'Список лекарств, которые вы принимаете сейчас, с дозировками.',
+        'Результаты липидограммы, глюкозы и креатинина (их не нужно сдавать непосредственно перед визитом).',
+        'Мужчин просим побрить грудную клетку.',
       ],
+      bookingLabel: 'Как записаться на частный приём и на приём по NFZ.',
+      bookingHref: '#/info/rejestracja',
     },
     faq: {
       title: 'Часто задаваемые',
