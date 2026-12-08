@@ -2,7 +2,7 @@
  * Konfiguracja API.
  *
  * - Docker: build z VITE_API_URL=/api (nginx proxy’uje na backend)
- * - Vercel / czysty landing: BEZ VITE_API_URL → API wyłączone, brak fetchy na /api/*
+ * - Cloudflare / czysty landing: BEZ VITE_API_URL → API wyłączone, brak fetchy na /api/*
  * - Zewnętrzny backend: VITE_API_URL=https://twoj-backend.example.com/api
  */
 const raw = (import.meta.env.VITE_API_URL as string | undefined)?.trim();

@@ -85,6 +85,11 @@
   font-size: 0.95rem;
 }
 
+.first-visit-card p a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 @media (max-width: 900px) {
   .first-visit-grid {
     grid-template-columns: 1fr;

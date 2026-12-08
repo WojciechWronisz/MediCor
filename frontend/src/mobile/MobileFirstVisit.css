@@ -34,3 +34,8 @@
   font-size: 0.9rem;
   line-height: 1.5;
 }
+
+.m-step p a {
+  color: var(--accent);
+  font-weight: 600;
+}

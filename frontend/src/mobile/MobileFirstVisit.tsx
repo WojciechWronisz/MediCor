@@ -20,7 +20,9 @@ export default function MobileFirstVisit() {
             <span className="m-step-num">{String(index + 1).padStart(2, '0')}</span>
             <div>
               <h3>{step.title.replace(/^\d+\.\s*/, '')}</h3>
-              <p>{step.text}</p>
+              <p>
+                {step.href ? <a href={step.href}>{step.text}</a> : step.text}
+              </p>
             </div>
           </li>
         ))}

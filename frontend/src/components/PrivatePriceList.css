@@ -1,0 +1,186 @@
+.private-prices {
+  margin-top: 1.75rem;
+  scroll-margin-top: 6rem;
+  border-radius: 18px;
+  border: 1px solid var(--accent-border);
+  background:
+    linear-gradient(180deg, var(--accent-soft), transparent 2.75rem),
+    var(--bg-pristine);
+  overflow: hidden;
+}
+
+.private-prices-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.9rem 1rem;
+  align-items: center;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 1.15rem 1.25rem;
+}
+
+.private-prices-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.private-prices-badge {
+  justify-self: start;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.private-prices-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.private-prices-copy strong {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.private-prices-copy span {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.private-prices-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.private-prices-action svg {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.private-prices.is-open .private-prices-action svg {
+  transform: rotate(180deg);
+}
+
+.private-prices-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.private-prices.is-open .private-prices-panel {
+  grid-template-rows: 1fr;
+}
+
+.private-prices-panel-inner {
+  overflow: hidden;
+}
+
+.private-prices-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0.5rem 0.85rem;
+}
+
+.private-prices-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+  margin: 0 0.75rem;
+  padding: 0.85rem 0.15rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.private-prices.is-open .private-prices-list li {
+  animation: price-row-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 42ms + 80ms);
+}
+
+.private-prices-list strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@keyframes price-row-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .private-prices-list {
+    padding-bottom: 4.5rem;
+  }
+
+  .private-prices-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .private-prices-toggle {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'badge action'
+      'copy action';
+  }
+
+  .private-prices-badge {
+    grid-area: badge;
+  }
+
+  .private-prices-copy {
+    grid-area: copy;
+  }
+
+  .private-prices-action {
+    grid-area: action;
+    align-self: center;
+  }
+
+  .private-prices-action span,
+  .private-prices-toggle .private-prices-action {
+    font-size: 0;
+  }
+
+  .private-prices-action svg {
+    font-size: 1rem;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .private-prices-panel,
+  .private-prices-action svg,
+  .private-prices.is-open .private-prices-list li {
+    transition: none;
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n/I18nContext';
 import { useTheme } from '../theme/ThemeContext';
+import { INFO_LINKS, infoHref } from '../info/pages';
 import './MobileFooter.css';
 
 export default function MobileFooter() {
@@ -17,6 +18,13 @@ export default function MobileFooter() {
         {' · '}
         <a href={`mailto:${t.footer.emailSoon}`}>{t.footer.emailSoon}</a>
       </p>
+      <nav className="footer-links" aria-label="Informacje dla pacjenta">
+        {INFO_LINKS.map((item) => (
+          <a key={item.id} href={infoHref(item.id)}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
     </footer>
   );
 }

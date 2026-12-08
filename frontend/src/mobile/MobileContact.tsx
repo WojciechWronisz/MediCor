@@ -1,3 +1,4 @@
+import ClinicMap from '../components/ClinicMap';
 import { useI18n } from '../i18n/I18nContext';
 import './MobileContact.css';
 
@@ -52,15 +53,7 @@ export default function MobileContact() {
         </div>
       </div>
 
-      <div className="m-map">
-        <iframe
-          title="Mapa – ul. Traugutta 7, 11-400 Kętrzyn"
-          src="https://maps.google.com/maps?q=ul.+Traugutta+7,+11-400+K%C4%99trzyn&z=16&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
-      </div>
+      <ClinicMap className="m-map" />
     </section>
   );
 }

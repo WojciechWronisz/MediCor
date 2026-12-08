@@ -1,4 +1,5 @@
 import Reveal from './Reveal';
+import ClinicMap from './ClinicMap';
 import { useI18n } from '../i18n/I18nContext';
 import './Contact.css';
 
@@ -60,15 +61,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delayClass="delay-2">
-            <div className="map-wrapper">
-              <iframe
-                title="Mapa – ul. Traugutta 7, 11-400 Kętrzyn"
-                src="https://maps.google.com/maps?q=ul.+Traugutta+7,+11-400+K%C4%99trzyn&z=16&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
+            <ClinicMap className="map-wrapper" />
           </Reveal>
         </div>
       </div>

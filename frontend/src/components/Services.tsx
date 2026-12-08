@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Reveal from './Reveal';
+import PrivatePriceList from './PrivatePriceList';
 import { useI18n } from '../i18n/I18nContext';
 import type { ServiceCopy } from '../i18n/translations';
 import './Services.css';
@@ -72,6 +73,7 @@ export default function Services() {
             </Reveal>
           ))}
         </div>
+        <PrivatePriceList />
       </div>
 
       {active && (

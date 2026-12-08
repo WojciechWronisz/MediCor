@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import PrivatePriceList from '../components/PrivatePriceList';
 import { useI18n } from '../i18n/I18nContext';
 import type { ServiceCopy } from '../i18n/translations';
 import './MobileServices.css';
@@ -68,6 +69,7 @@ export default function MobileServices() {
           </button>
         ))}
       </div>
+      <PrivatePriceList />
 
       {active && (
         <div className="m-modal-overlay" role="presentation" onClick={() => setActive(null)}>

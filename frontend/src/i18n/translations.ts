@@ -42,6 +42,10 @@ type Dict = {
     subtitle: string;
     learnMore: string;
     close: string;
+    privateBadge: string;
+    privateTitle: string;
+    privateShow: string;
+    privateHide: string;
     items: ServiceCopy[];
   };
   doctor: {
@@ -61,7 +65,7 @@ type Dict = {
     titleAccent: string;
     subtitle: string;
     badge: string;
-    steps: { title: string; text: string }[];
+    steps: { title: string; text: string; href?: string }[];
   };
   faq: {
     title: string;
@@ -122,7 +126,7 @@ export const translations: Record<Lang, Dict> = {
         'W MediCor łączymy nowoczesną diagnostykę z uważnym, spokojnym podejściem — tak, byś wiedział, co dzieje się z Twoim sercem.',
       ctaContact: 'Kontakt',
       ctaServices: 'Nasze usługi',
-      ctaPhone: 'Umów wizytę telefonicznie',
+      ctaPhone: 'Wizyta prywatna: zadzwoń',
       bpm: 'Tętno (BPM)',
       stress: 'Stres',
       stressLow: 'Niski',
@@ -134,6 +138,10 @@ export const translations: Record<Lang, Dict> = {
         'Kompleksowa diagnostyka i leczenie chorób układu krążenia. Kliknij kartę, aby przeczytać więcej.',
       learnMore: 'Dowiedz się więcej →',
       close: 'Zamknij',
+      privateBadge: 'Usługi prywatne',
+      privateTitle: 'Cennik wizyt prywatnych',
+      privateShow: 'Rozwiń cennik',
+      privateHide: 'Zwiń cennik',
       items: [
         {
           id: '1',
@@ -295,7 +303,8 @@ export const translations: Record<Lang, Dict> = {
       steps: [
         {
           title: '1. Kontakt i umówienie',
-          text: 'Zadzwoń do poradni — pomożemy dobrać dogodny termin i powiemy, co zabrać ze sobą.',
+          text: 'Jak umówić wizytę prywatną i wizytę na NFZ.',
+          href: '#/info/rejestracja',
         },
         {
           title: '2. Spotkanie z kardiologiem',
@@ -315,7 +324,7 @@ export const translations: Record<Lang, Dict> = {
       items: [
         {
           q: 'Czy potrzebuję skierowania?',
-          a: 'Treść odpowiedzi pojawi się wkrótce.',
+          a: 'Na NFZ tak — skierowanie jest wymagane. Wizyta prywatna skierowania nie wymaga.',
         },
         {
           q: 'Jak dojechać do poradni?',
@@ -372,7 +381,7 @@ export const translations: Record<Lang, Dict> = {
         'At MediCor we combine modern diagnostics with a calm, attentive approach — so you understand what is happening with your heart.',
       ctaContact: 'Contact',
       ctaServices: 'Our services',
-      ctaPhone: 'Book by phone',
+      ctaPhone: 'Private visit: call',
       bpm: 'Heart rate (BPM)',
       stress: 'Stress',
       stressLow: 'Low',
@@ -383,6 +392,10 @@ export const translations: Record<Lang, Dict> = {
       subtitle: 'Comprehensive cardiovascular diagnostics and care. Tap a card to learn more.',
       learnMore: 'Learn more →',
       close: 'Close',
+      privateBadge: 'Private services',
+      privateTitle: 'Private visit prices',
+      privateShow: 'Show price list',
+      privateHide: 'Hide price list',
       items: [
         {
           id: '1',
@@ -540,7 +553,8 @@ export const translations: Record<Lang, Dict> = {
       steps: [
         {
           title: '1. Contact & booking',
-          text: 'Call the clinic — we will help choose a convenient time and tell you what to bring.',
+          text: 'How to book a private visit and an NFZ visit.',
+          href: '#/info/rejestracja',
         },
         {
           title: '2. Meeting the cardiologist',
@@ -558,7 +572,10 @@ export const translations: Record<Lang, Dict> = {
       subtitle: 'The FAQ section is under construction. Key answers will appear here soon.',
       badge: 'Under construction',
       items: [
-        { q: 'Do I need a referral?', a: 'The answer will be published soon.' },
+        {
+          q: 'Do I need a referral?',
+          a: 'For an NFZ visit, yes. A private visit does not require a referral.',
+        },
         { q: 'How do I get to the clinic?', a: 'The answer will be published soon.' },
         { q: 'How should I prepare for a Holter?', a: 'The answer will be published soon.' },
       ],
@@ -608,7 +625,7 @@ export const translations: Record<Lang, Dict> = {
         'В MediCor мы сочетаем современную диагностику с внимательным и спокойным подходом — чтобы вы понимали, что происходит с вашим сердцем.',
       ctaContact: 'Контакты',
       ctaServices: 'Наши услуги',
-      ctaPhone: 'Запись по телефону',
+      ctaPhone: 'Частный приём: позвоните',
       bpm: 'Пульс (уд/мин)',
       stress: 'Стресс',
       stressLow: 'Низкий',
@@ -620,6 +637,10 @@ export const translations: Record<Lang, Dict> = {
         'Комплексная диагностика и лечение заболеваний сердечно-сосудистой системы. Нажмите на карточку, чтобы узнать подробнее.',
       learnMore: 'Узнать подробнее →',
       close: 'Закрыть',
+      privateBadge: 'Частные услуги',
+      privateTitle: 'Цены на частный приём',
+      privateShow: 'Показать прайс',
+      privateHide: 'Скрыть прайс',
       items: [
         {
           id: '1',
@@ -786,7 +807,8 @@ export const translations: Record<Lang, Dict> = {
       steps: [
         {
           title: '1. Связь и запись на приём',
-          text: 'Позвоните в клинику — поможем подобрать удобное время и подскажем, что взять с собой.',
+          text: 'Как записаться на частный приём и на приём по NFZ.',
+          href: '#/info/rejestracja',
         },
         {
           title: '2. Встреча с кардиологом',
@@ -807,7 +829,7 @@ export const translations: Record<Lang, Dict> = {
       items: [
         {
           q: 'Нужно ли направление?',
-          a: 'Текст ответа появится в ближайшее время.',
+          a: 'По NFZ направление нужно. На частный приём направление не требуется.',
         },
         {
           q: 'Как добраться до клиники?',
